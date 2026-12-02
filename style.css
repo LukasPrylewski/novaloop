@@ -1,0 +1,52 @@
+@font-face{font-family:"Bungee";src:url(fonts/Bungee-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(fonts/SpaceMono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(fonts/SpaceMono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--paper:#f3ecdf;--ink:#2a2f5b;--pink:#ff48b0;--blue:#0078bf;--yellow:#ffe800;--red:#f15060;--mint:#00a95c;--soft:#6b6f8f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font:16px/1.65 "Space Mono",ui-monospace,Menlo,monospace;
+  background-image:radial-gradient(rgba(42,47,91,.07) 1px,transparent 1px);background-size:6px 6px}
+a{color:var(--blue)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+header.top a.home{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:18px Bungee,sans-serif}
+header.top img{width:36px;height:36px;border-radius:9px;box-shadow:2px 2px 0 var(--pink)}
+.lang{display:flex;gap:6px}
+.lang button{font:700 12px "Space Mono",monospace;letter-spacing:.1em;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:4px 9px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--yellow);box-shadow:2px 2px 0 var(--pink)}
+.hero{text-align:center;padding:40px 0 30px}
+.hero .icon{width:120px;height:120px;border-radius:27px;box-shadow:5px 5px 0 var(--pink),-3px -2px 0 var(--blue)}
+.logo{margin:26px 0 0;font:clamp(56px,13vw,112px)/.95 Bungee,sans-serif;color:var(--ink);text-shadow:5px 5px 0 var(--pink),-3px -2px 0 var(--blue);letter-spacing:.02em}
+.tag{display:inline-block;background:var(--yellow);font:700 clamp(15px,3.6vw,20px)/1 Bungee,sans-serif;letter-spacing:.4em;padding:10px 8px 8px 18px;margin-top:14px;box-shadow:4px 4px 0 var(--pink);transform:rotate(-1.5deg)}
+.claim{font:clamp(20px,4.4vw,28px)/1.25 Bungee,sans-serif;margin:34px auto 10px;max-width:640px}
+.sub{max-width:560px;margin:0 auto;color:var(--soft)}
+.store{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:14px 22px;background:var(--pink);color:var(--ink);font:18px Bungee,sans-serif;text-decoration:none;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--blue)}
+.store small{display:block;font:700 11px "Space Mono",monospace;letter-spacing:.12em}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 20px 24px;margin:0 -20px}
+.shots img{flex:0 0 auto;width:min(62vw,250px);height:auto;border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--pink);scroll-snap-align:center;background:#eee}
+section{padding:34px 0}
+h2{font:clamp(24px,5vw,34px)/1.1 Bungee,sans-serif;margin:0 0 18px;text-shadow:3px 3px 0 var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.card{border:3px solid var(--ink);background:rgba(255,255,255,.45);padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
+.card b{font:16px Bungee,sans-serif;display:block;margin-bottom:4px}
+.card:nth-child(4n+1){box-shadow:4px 4px 0 var(--pink)}.card:nth-child(4n+2){box-shadow:4px 4px 0 var(--blue)}
+.card:nth-child(4n+3){box-shadow:4px 4px 0 var(--yellow)}.card:nth-child(4n){box-shadow:4px 4px 0 var(--mint)}
+details{border-bottom:2px dashed rgba(42,47,91,.25);padding:12px 0}
+summary{cursor:pointer;font-weight:700}
+.contact{border:3px solid var(--ink);padding:18px 20px;background:var(--yellow);box-shadow:5px 5px 0 var(--pink);margin-top:18px}
+.contact a{color:var(--ink);font-weight:700}
+footer{border-top:3px solid var(--ink);margin-top:40px;padding:22px 0 40px;font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{color:var(--ink)}
+.legal h1{font:clamp(28px,6vw,40px)/1.1 Bungee,sans-serif;text-shadow:3px 3px 0 var(--pink);margin:20px 0 6px}
+.legal h2{font-size:22px;margin-top:36px}
+.legal h3{font:700 15px "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 4px}
+.legal .box{border:3px solid var(--ink);padding:14px 18px;background:rgba(255,255,255,.5);box-shadow:4px 4px 0 var(--pink)}
+.legal .note{color:var(--soft);font-size:14px}
+[lang=en] .de,[lang=de] .en{display:none}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#1b1433;--ink:#f4e9d8;--soft:#b9b2cc}
+  .card,.legal .box{background:rgba(255,255,255,.04)}
+  .tag,.contact{color:#2a2f5b}.contact a{color:#2a2f5b}
+  .store{color:#2a2f5b;border-color:#f4e9d8}
+  .lang button[aria-pressed=true]{color:#2a2f5b}
+}
